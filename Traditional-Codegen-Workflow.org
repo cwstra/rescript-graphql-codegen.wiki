@@ -95,3 +95,5 @@ module Date: {
   let fromJsDate = ...
 }
 #+END_SRC
+
+The ever-helpful rescript compiler should point out any missing scalars as they appear in generated code.
