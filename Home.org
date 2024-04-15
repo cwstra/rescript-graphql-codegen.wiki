@@ -2,5 +2,5 @@
 Bindings to create and use [[https://the-guild.dev/graphql/codegen][graphql-codegen]] in rescript.
 ** Getting Started
 There are two approaches to using this library: 
-- a traditional ~graphql-codegen~ workflow, and
+- [[][a traditional graphql-codegen workflow]], and
 - a ppx-based approach (documentation coming soon!)
