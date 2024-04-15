@@ -8,6 +8,17 @@ Prerequisite packages:
 We provide two plugins particular to rescript:
 - ~@rescript-graphql-codegen/base-types~: This generates GQL input objects and enums for the overall schema.
 - ~@rescript-graphql-codegen/operations~: This generates query and mutation types for individual ~.graphql~ files.
+To install all of these dependencies at once:
+#+BEGIN_SRC bash
+# npm
+npm i graphql
+npm i -D @graphql-codegen/cli @graphql-codegen/near-operation-file-preset @rescript-graphql-codegen/base-types @rescript-graphql-codegen/operations
+
+# yarn
+yarn add graphql
+yarn add --dev @graphql-codegen/cli @graphql-codegen/near-operation-file-preset @rescript-graphql-codegen/base-types @rescript-graphql-codegen/operations
+#+END_SRC
+
 ** Example Configuration
 
 *** ~codegen.ts~
