@@ -74,7 +74,7 @@ export default config
 *** Scalars module
 As seen in ~codegen.ts~, the plugins expect a particular ~scalarsModule~ to be present in your application. This module should contain one submodule for each scalar defined in your server's schema; each of these submodules must contain a type ~t~, describing the runtime value of that scalar type.
 
-This gives you some additional flexibility around using these types. For basic scalars, such as the built-in scalars, these modules can be very simple:
+This gives you some additional flexibility around using these types. For basic scalars, such as the built-ins, these modules can be very simple:
 
 #+BEGIN_SRC typescript
 module Boolean = {
