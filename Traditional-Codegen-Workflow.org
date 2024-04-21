@@ -57,10 +57,21 @@ const config: CodegenConfig = {
       config: {
         // Module name of the generated base types file, as defined above.
         baseTypesModule: "GraphqlBase__Types",
+        scalarModule,
+        // If needed, can also add this import to customize the definition of the gql tag.
+        // Defaults to "GraphqlTag"
+        // gqlTagModule: "GQLTag"
         // Without this, the preset will generate typescript imports;
         // still not what we want.
         globalNamespace: true,
-        scalarModule
+        // In practice, it's often useful to add additional code after generating types.
+        // We current provide a simplistic way to do that via strings.
+        // This _should_ be enough for most use cases, thanks to rescript's global namespacing.
+        // See the 'generating additional code' section for more details
+        // appendToFragments: "...",
+        // appendToQueries: "...",
+        // appendToMutations: "...",
+        // appendToSubscriptions: "...",
       },
       plugins: [
         "@rescript-graphql-codegen/operations"
@@ -108,3 +119,53 @@ module Date: {
 #+END_SRC
 
 The ever-helpful rescript compiler should point out any missing scalars as they appear in generated code.
+
+*** ~gql~ tag
+~@rescript-graphql-codegen/operations~ uses the ~gql~ tag to generate document nodes. If your use case doesn't require compatibility with an existing library, we provide a default type within ~@rescript-graphql-codegen/graphql~, and tag implementation in ~@rescript-graphql-codegen/graphql-tag~. To install:
+#+BEGIN_SRC bash
+# npm
+npm i @rescript-graphql-codegen/graphql @rescript-graphql-codegen/graphql-tag
+
+# yarn
+yarn add @rescript-graphql-codegen/graphql @rescript-graphql-codegen/graphql-tag
+#+END_SRC
+
+If needed, this can be replaced with a binding to a custom document type. Assuming `Document.t` is where that is located:
+#+BEGIN_SRC rescript
+@unboxed
+type input =
+  | String(string)
+  | Document(Document.t)
+
+@module("graphql-tag") @taggedTemplate
+external gql: (array<string>, array<input>) => Document.t = "gql"
+#+END_SRC
+
+*** Generating additional code
+For operations, frequently we want to generate some additional runtime code alongside each definition. For example, if we had this binding to ~@apollo/client~'s ~useQuery~:
+#+BEGIN_SRC rescript
+// Apollo.res
+type queryConfig<'variables, 'result> = {
+  variables?: 'variables,
+  ...<snip>
+}
+type queryResult<'variables, 'result> = {
+  data: option<'result>,
+  ...<snip>
+}
+@module("@apollo/client")
+external useQuery: (Document.t, config<'variables, 'result>) => queryResult<'variables, 'result>
+#+END_SRC
+
+We can then automatically generate hooks for generated queries by using the ~appendToQueries~ configuration option:
+#+BEGIN_SRC typescript
+// in codegen.ts
+...
+  appendToQueries: `
+    // This code will be inserted at the end of a generated query;
+    // as such, the generated types ~variables~ and ~t~, along with the matching ~document~, will be in scope.
+    let use: 
+      Apollo.config<variables, t> => Apollo.queryResult<variables, t> = Apollo.useQuery(document, ...)
+  `
+...
+#+END_SRC
