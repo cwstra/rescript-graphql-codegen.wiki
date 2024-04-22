@@ -154,7 +154,7 @@ type queryResult<'variables, 'result> = {
   ...<snip>
 }
 @module("@apollo/client")
-external useQuery: (Document.t, config<'variables, 'result>) => queryResult<'variables, 'result>
+external useQuery: (Document.t, config<'variables, 'result>) => queryResult<'variables, 'result> = "useQuery"
 #+END_SRC
 
 We can then automatically generate hooks for generated queries by using the ~appendToQueries~ configuration option:
