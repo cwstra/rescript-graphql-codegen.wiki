@@ -37,6 +37,14 @@ const config: CodegenConfig = {
       plugins: ["@rescript-graphql-codegen/base-types"],
       config: {
         scalarModule
+
+        // Turning this on will generate an array of all enum values (`allvalues`),
+        // in the event you need to manipulate those in some way.
+        // includeEnumAllValuesArray: true
+
+        // Adding this will append its value to any enum modules.
+        // See the similar options in the operations plugin for more details.
+        // appendToEnums: "..."
       }
     },
     // Entry for operations files
@@ -47,9 +55,11 @@ const config: CodegenConfig = {
       preset: "near-operation-file",
       presetConfig: {
         extension: ".res",
+
         // If baseTypesPath is anything other than '.', the preset will generate
         // typescript imports, which is bad news.
         baseTypesPath: ".",
+
         // Not required, but adding generated extensions doesn't really play nice
         // with rescript's module names; much easier to use folders as ignore targets.
         "folder": "__generated__",
@@ -58,12 +68,15 @@ const config: CodegenConfig = {
         // Module name of the generated base types file, as defined above.
         baseTypesModule: "GraphqlBase__Types",
         scalarModule,
+
         // If needed, can also add this import to customize the definition of the gql tag.
         // Defaults to "GraphqlTag"
         // gqlTagModule: "GQLTag"
+
         // Without this, the preset will generate typescript imports;
         // still not what we want.
         globalNamespace: true,
+
         // In practice, it's often useful to add additional code after generating types.
         // We current provide a simplistic way to do that via strings.
         // This _should_ be enough for most use cases, thanks to rescript's global namespacing.
@@ -169,3 +182,5 @@ We can then automatically generate hooks for generated queries by using the ~app
   `
 ...
 #+END_SRC
+
+For a more elaborate example, see [[https://github.com/cwstra/rescript-graphql-codegen-apollo-example][this repository]], which uses custom bindings to ~@apollo/client~.
