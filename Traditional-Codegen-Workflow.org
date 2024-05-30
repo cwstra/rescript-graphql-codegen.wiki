@@ -134,13 +134,13 @@ module Date: {
 The ever-helpful rescript compiler should point out any missing scalars as they appear in generated code.
 
 *** ~gql~ tag
-~@rescript-graphql-codegen/operations~ uses the ~gql~ tag to generate document nodes. If your use case doesn't require compatibility with an existing library, we provide a default type within ~@rescript-graphql-codegen/graphql~, and tag implementation in ~@rescript-graphql-codegen/graphql-tag~. To install:
+~@rescript-graphql-codegen/operations~ uses the ~gql~ tag to generate document nodes. If your use case doesn't require compatibility with an existing library, we provide a default type within ~@rescript-graphql-codegen/lib~, and tag implementation in ~@rescript-graphql-codegen/graphql-tag~. To install:
 #+BEGIN_SRC bash
 # npm
-npm i @rescript-graphql-codegen/graphql @rescript-graphql-codegen/graphql-tag
+npm i @rescript-graphql-codegen/lib @rescript-graphql-codegen/graphql-tag
 
 # yarn
-yarn add @rescript-graphql-codegen/graphql @rescript-graphql-codegen/graphql-tag
+yarn add @rescript-graphql-codegen/lib @rescript-graphql-codegen/graphql-tag
 #+END_SRC
 
 If needed, this can be replaced with a binding to a custom document type. Assuming `Document.t` is where that is located:
