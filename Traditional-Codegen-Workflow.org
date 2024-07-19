@@ -72,6 +72,12 @@ const config: CodegenConfig = {
         // If needed, can also add this import to customize the definition of the gql tag.
         // Defaults to "GraphqlTag"
         // gqlTagModule: "GQLTag"
+        
+        // Also if needed, this fully-qualified import is the function/constructor that
+        // fragments will be wrapped in when inserted via the gql tag.
+        // Defaults to "GraphqlTag\.Document"; if using the provided graphql-tag
+        // package, no config should be needed.
+        // fragmentWrapper:  "GQLTag.document"
 
         // Without this, the preset will generate typescript imports;
         // still not what we want.
