@@ -40,10 +40,26 @@ const config: CodegenConfig = {
 
         // Turning this on will generate an array of all enum values (`allvalues`),
         // in the event you need to manipulate those in some way.
+        //
         // includeEnumAllValuesArray: true
+
+        // By default, nullable GraphQL types are translated to `null<'a>`,
+        // and list GraphQL types to `array<'a>.
+        // Setting the following properties allow swapping these types out.
+        // The effective default values are shown commented out below:
+        //
+        // nullType: "null",
+        // listType: "array",
+
+        // Allow optional props in input types.
+        // See the notes above `optionalVariables` and `optionalOutputs`
+        // in the operations section for more details.
+        //
+        // optionalInputTypes: "wrapped"
 
         // Adding this will append its value to any enum modules.
         // See the similar options in the operations plugin for more details.
+        //
         // appendToEnums: "..."
       }
     },
@@ -69,24 +85,49 @@ const config: CodegenConfig = {
         baseTypesModule: "GraphqlBase__Types",
         scalarModule,
 
+        // Without this, the preset will generate typescript imports;
+        // still not what we want.
+        globalNamespace: true,
+
+        // See the settings with the same names in the base types section.
+        //
+        // nullType: "null",
+        // listType: "array",
+
         // If needed, can also add this import to customize the definition of the gql tag.
         // Defaults to "GraphqlTag"
+        //
         // gqlTagModule: "GQLTag"
         
         // Also if needed, this fully-qualified import is the function/constructor that
         // fragments will be wrapped in when inserted via the gql tag.
         // Defaults to "GraphqlTag\.Document"; if using the provided graphql-tag
         // package, no config should be needed.
+        //
         // fragmentWrapper:  "GQLTag.document"
 
-        // Without this, the preset will generate typescript imports;
-        // still not what we want.
-        globalNamespace: true,
+        // By default, nullable properties will just be wrapped with the `nullType`.
+        // For example:
+        // `nullableProp: null<int>`
+        // If you would like to make these props optional, set this option.
+        // - A value of `wrapped` will make the prop optional _in addition to_ `nullType`.
+        //     `nullableProp?: null<int>`
+        // - A value of `unwrapped` will make the prop optional _instead of_ `nullType`.
+        //     `nullableProp?: int`
+        //   Note: `nullType` will still appear in lists; e.g.
+        //     `nullableProp: null<array<null<int>>>`
+        //   will turn into
+        //     `nullableProp?: array<null<int>>`
+        // This can be configured separately for variables and output types.
+        //
+        // optionalVariables: "wrapped"
+        // optionalOutputs: "unwrapped"
 
         // In practice, it's often useful to add additional code after generating types.
-        // We current provide a simplistic way to do that via strings.
+        // We currently provide a simplistic way to do that via strings.
         // This _should_ be enough for most use cases, thanks to rescript's global namespacing.
         // See the 'generating additional code' section for more details
+        //
         // appendToFragments: "...",
         // appendToQueries: "...",
         // appendToMutations: "...",
